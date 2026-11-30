@@ -1,0 +1,80 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        @apply bg-cream-50 text-gray-800 font-sans antialiased;
+    }
+    [lang="bn"], .font-bangla {
+        font-family: 'Noto Sans Bengali', 'SolaimanLipi', sans-serif;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center px-5 py-2.5 bg-honey-500 hover:bg-honey-600 text-white font-semibold rounded-lg shadow-soft transition-all duration-200 active:scale-[.98] focus:outline-none focus:ring-2 focus:ring-honey-400 focus:ring-offset-2;
+    }
+    .btn-secondary {
+        @apply inline-flex items-center justify-center px-5 py-2.5 bg-white hover:bg-cream-100 text-honey-700 font-semibold rounded-lg border border-honey-300 transition-all duration-200;
+    }
+    .btn-danger {
+        @apply inline-flex items-center justify-center px-5 py-2.5 bg-red-500 hover:bg-red-600 text-white font-semibold rounded-lg transition-all duration-200;
+    }
+    .btn-ghost {
+        @apply inline-flex items-center justify-center px-4 py-2 text-honey-700 hover:bg-honey-50 font-medium rounded-lg transition-all duration-200;
+    }
+    .input-field {
+        @apply w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-honey-400 focus:border-honey-400 transition-all duration-200 outline-none;
+    }
+    .card {
+        @apply bg-white rounded-2xl shadow-card border border-cream-200 overflow-hidden transition-all duration-300;
+    }
+    .card-hover:hover {
+        @apply shadow-soft -translate-y-1;
+    }
+    .badge {
+        @apply inline-flex items-center px-2.5 py-1 text-xs font-semibold rounded-full;
+    }
+    .badge-honey {
+        @apply badge bg-honey-100 text-honey-700;
+    }
+    .badge-success {
+        @apply badge bg-green-100 text-green-700;
+    }
+    .badge-warning {
+        @apply badge bg-yellow-100 text-yellow-700;
+    }
+    .badge-danger {
+        @apply badge bg-red-100 text-red-700;
+    }
+    .badge-info {
+        @apply badge bg-blue-100 text-blue-700;
+    }
+    .section {
+        @apply py-12 md:py-16;
+    }
+    .container-x {
+        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+    .gradient-honey {
+        background: linear-gradient(135deg, #FFB31F 0%, #F59E0B 50%, #D97706 100%);
+    }
+    .gradient-cream {
+        background: linear-gradient(135deg, #FDFCFA 0%, #FAF6EE 100%);
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+}
