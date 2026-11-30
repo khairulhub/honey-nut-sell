@@ -3,8 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\OrderStatusUpdatedMail;
+use App\Mail\PaymentRejectedMail;
+use App\Mail\PaymentVerifiedMail;
 use App\Models\Order;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class OrderController extends Controller
 {
@@ -51,6 +55,16 @@ class OrderController extends Controller
             'admin_note'     => $request->admin_note,
         ]);
 
+        // Send email notification to customer (if email exists)
+        if ($order->customer_email) {
+            try {
+                Mail::to($order->customer_email)->send(new PaymentVerifiedMail($order));
+            } catch (\Throwable $e) {
+                // log error but don't break verification
+                \Log::error('Failed to send payment verified email: '.$e->getMessage());
+            }
+        }
+
         return redirect()->route('admin.orders.show', $order)
             ->with('success', __('messages.payment_verified'));
     }
@@ -77,6 +91,15 @@ class OrderController extends Controller
             'admin_note'     => $request->admin_note,
         ]);
 
+        // Send rejection email
+        if ($order->customer_email) {
+            try {
+                Mail::to($order->customer_email)->send(new PaymentRejectedMail($order));
+            } catch (\Throwable $e) {
+                \Log::error('Failed to send payment rejected email: '.$e->getMessage());
+            }
+        }
+
         return redirect()->route('admin.orders.show', $order)
             ->with('success', __('messages.payment_rejected'));
     }
@@ -87,7 +110,18 @@ class OrderController extends Controller
             'status' => 'required|in:pending,confirmed,processing,shipped,delivered,cancelled',
         ]);
 
+        $oldStatus = $order->status;
+
         $order->update(['status' => $request->status]);
+
+        // Send status update email (only if status actually changed)
+        if ($oldStatus !== $request->status && $order->customer_email) {
+            try {
+                Mail::to($order->customer_email)->send(new OrderStatusUpdatedMail($order, $oldStatus));
+            } catch (\Throwable $e) {
+                \Log::error('Failed to send status update email: '.$e->getMessage());
+            }
+        }
 
         return redirect()->route('admin.orders.show', $order)
             ->with('success', __('messages.order_status_updated'));

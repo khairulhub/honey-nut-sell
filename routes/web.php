@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ShopController;
+use App\Http\Controllers\TrackController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,6 +23,10 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
 Route::get('/lang/{locale}', [HomeController::class, 'switchLang'])->name('lang.switch');
+
+// Public Order Tracking (no login needed)
+Route::get('/track', [TrackController::class, 'index'])->name('track.index');
+Route::post('/track', [TrackController::class, 'track'])->name('track.track');
 
 // Shop
 Route::prefix('shop')->group(function () {
@@ -54,6 +60,16 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+/*
+|--------------------------------------------------------------------------
+| Customer Account Routes (auth required)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('auth')->prefix('my-orders')->group(function () {
+    Route::get('/',                  [AccountController::class, 'orders'])->name('account.orders');
+    Route::get('/{orderNumber}',     [AccountController::class, 'orderShow'])->name('account.order-show');
+});
 
 /*
 |--------------------------------------------------------------------------
