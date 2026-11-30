@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Quick setup script for Honey Nut Sell
+# Quick setup script for Honey Nut Sell (Linux/Mac)
 # Run: bash setup.sh
 
 set -e
@@ -36,6 +36,12 @@ php artisan db:seed --force
 echo "→ Storage link..."
 php artisan storage:link
 
+echo "→ Generating SMS Webhook token..."
+php artisan sms:generate-token
+
+echo "→ Clearing cache..."
+php artisan optimize:clear
+
 echo ""
 echo "✅ Setup complete!"
 echo ""
@@ -46,6 +52,9 @@ echo ""
 echo "👉 Demo customer:"
 echo "   Phone:    01700000000"
 echo "   Password: customer123"
+echo ""
+echo "📲 For SMS auto-verify setup (zero-cost payment verification):"
+echo "   See: SMS-AUTO-VERIFY.md"
 echo ""
 echo "🚀 Start the server with: php artisan serve"
 echo "   Then visit: http://localhost:8000"

@@ -61,7 +61,7 @@ if errorlevel 1 (
 echo [OK] Git found.
 echo.
 echo ============================================================
-echo Step 1/7: Installing PHP dependencies (composer install)
+echo Step 1/8: Installing PHP dependencies (composer install)
 echo ============================================================
 composer install --no-interaction --prefer-dist
 if errorlevel 1 (
@@ -72,7 +72,7 @@ if errorlevel 1 (
 
 echo.
 echo ============================================================
-echo Step 2/7: Setting up environment (.env)
+echo Step 2/8: Setting up environment (.env)
 echo ============================================================
 if not exist ".env" (
     copy .env.example .env >nul
@@ -84,7 +84,7 @@ php artisan key:generate --force
 echo.
 
 echo ============================================================
-echo Step 3/7: Creating SQLite database
+echo Step 3/8: Creating SQLite database
 echo ============================================================
 if not exist "database\database.sqlite" (
     type nul > database\database.sqlite
@@ -95,7 +95,7 @@ if not exist "database\database.sqlite" (
 echo.
 
 echo ============================================================
-echo Step 4/7: Running migrations (creating tables)
+echo Step 4/8: Running migrations (creating tables)
 echo ============================================================
 php artisan migrate --force
 if errorlevel 1 (
@@ -105,7 +105,7 @@ if errorlevel 1 (
 echo.
 
 echo ============================================================
-echo Step 5/7: Seeding sample data (admin, products, payment settings)
+echo Step 5/8: Seeding sample data (admin, products, payment settings)
 echo ============================================================
 php artisan db:seed --force
 if errorlevel 1 (
@@ -114,13 +114,22 @@ if errorlevel 1 (
 echo.
 
 echo ============================================================
-echo Step 6/7: Linking storage (for image uploads)
+echo Step 6/8: Linking storage (for image uploads)
 echo ============================================================
 php artisan storage:link
 echo.
 
 echo ============================================================
-echo Step 7/7: Clearing cache
+echo Step 7/8: Generating SMS Webhook token (for auto-payment-verify)
+echo ============================================================
+php artisan sms:generate-token
+if errorlevel 1 (
+    echo [WARNING] SMS token generation failed. You can run it later manually.
+)
+echo.
+
+echo ============================================================
+echo Step 8/8: Clearing cache
 REM ============================================================
 php artisan optimize:clear >nul 2>nul
 echo.
@@ -137,6 +146,10 @@ echo.
 echo Demo Customer:
 echo   Phone:    01700000000
 echo   Password: customer123
+echo.
+echo SMS Auto-Verify (zero-cost payment verification):
+echo   Read:    SMS-AUTO-VERIFY.md
+    echo   Webhook: http://localhost:8000/api/sms-webhook
 echo.
 echo ============================================================
 echo   Starting Laravel dev server...
