@@ -118,6 +118,44 @@ return [
     'please_login_to_access_admin' => 'Please login as admin to access this area.',
     'admin_access_denied'       => 'Admin access only.',
 
+    // Account / Customer Orders
+    'my_orders'                 => 'My Orders',
+    'no_orders_yet'             => 'You have no orders yet.',
+    'start_shopping'            => 'Start Shopping',
+    'view_details'              => 'View Details',
+    'back_to_orders'            => 'Back to My Orders',
+    'order_status_timeline'     => 'Order Status Timeline',
+    'in_progress'               => 'in progress',
+    'shipping_info'             => 'Shipping Information',
+    'payment_being_verified'    => 'Payment Being Verified',
+    'payment_being_verified_msg'=> 'Your payment is being verified by our team. This usually takes 1-12 hours. Please check back soon.',
+    'payment_verified_success'  => 'Payment Verified!',
+    'payment_verified_msg'      => 'Your payment has been verified! Your order is now being processed.',
+
+    // Status Timeline
+    'timeline_order_placed'         => 'Order Placed',
+    'timeline_payment_pending'      => 'Payment Pending Verification',
+    'timeline_payment_verified'     => 'Payment Verified',
+    'timeline_processing'           => 'Processing',
+    'timeline_shipped'              => 'Shipped',
+    'timeline_delivered'            => 'Delivered',
+    'timeline_order_cancelled'      => 'Order Cancelled',
+
+    // Order Tracking (public)
+    'track_order'               => 'Track Order',
+    'track_order_subtitle'      => 'Enter your order number and phone to track your order status.',
+    'track_phone_hint'          => 'Phone used during checkout',
+    'track_order_btn'           => 'Track My Order',
+    'track_not_found'           => 'Order not found. Please check your Order Number and Phone.',
+    'or'                        => 'or',
+    'view_my_orders'            => 'View My Orders',
+    'track_another_order'       => 'Track Another Order',
+
+    // Email subjects
+    'mail_payment_verified_subject' => 'Payment Verified - Order :order',
+    'mail_payment_rejected_subject' => 'Payment Issue - Order :order',
+    'mail_status_updated_subject'   => 'Order :order - :status',
+
     // Admin Dashboard
     'admin_dashboard'           => 'Admin Dashboard',
     'total_orders'              => 'Total Orders',
