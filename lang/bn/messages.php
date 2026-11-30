@@ -118,6 +118,44 @@ return [
     'please_login_to_access_admin' => 'অ্যাডমিন হিসেবে লগইন করুন।',
     'admin_access_denied'       => 'শুধুমাত্র অ্যাডমিন অ্যাক্সেস।',
 
+    // Account / Customer Orders
+    'my_orders'                 => 'আমার অর্ডার',
+    'no_orders_yet'             => 'আপনার কোনো অর্ডার নেই।',
+    'start_shopping'            => 'কেনাকাটা শুরু করুন',
+    'view_details'              => 'বিস্তারিত দেখুন',
+    'back_to_orders'            => 'অর্ডার তালিকায় ফিরে যান',
+    'order_status_timeline'     => 'অর্ডার স্ট্যাটাস টাইমলাইন',
+    'in_progress'               => 'চলমান',
+    'shipping_info'             => 'ডেলিভারি তথ্য',
+    'payment_being_verified'    => 'পেমেন্ট যাচাই হচ্ছে',
+    'payment_being_verified_msg'=> 'আপনার পেমেন্ট আমাদের টিম যাচাই করছে। সাধারণত ১-১২ ঘণ্টা সময় লাগে। অনুগ্রহ করে শীঘ্রই আবার চেক করুন।',
+    'payment_verified_success'  => 'পেমেন্ট যাচাই হয়েছে!',
+    'payment_verified_msg'      => 'আপনার পেমেন্ট যাচাই সম্পন্ন! অর্ডার প্রসেস করা হচ্ছে।',
+
+    // Status Timeline
+    'timeline_order_placed'         => 'অর্ডার গৃহীত',
+    'timeline_payment_pending'      => 'পেমেন্ট যাচাই বাকি',
+    'timeline_payment_verified'     => 'পেমেন্ট যাচাই হয়েছে',
+    'timeline_processing'           => 'প্রসেসিং',
+    'timeline_shipped'              => 'শিপড',
+    'timeline_delivered'            => 'ডেলিভার্ড',
+    'timeline_order_cancelled'      => 'অর্ডার বাতিল',
+
+    // Order Tracking (public)
+    'track_order'               => 'অর্ডার ট্র্যাক',
+    'track_order_subtitle'      => 'অর্ডার নম্বর ও ফোন লিখে আপনার অর্ডারের স্ট্যাটাস দেখুন।',
+    'track_phone_hint'          => 'চেকআউটে ব্যবহৃত ফোন নম্বর',
+    'track_order_btn'           => 'অর্ডার ট্র্যাক করুন',
+    'track_not_found'           => 'অর্ডার পাওয়া যায়নি। অর্ডার নম্বর ও ফোন ঠিক আছে কিনা চেক করুন।',
+    'or'                        => 'অথবা',
+    'view_my_orders'            => 'আমার অর্ডার দেখুন',
+    'track_another_order'       => 'অন্য অর্ডার ট্র্যাক করুন',
+
+    // Email subjects
+    'mail_payment_verified_subject' => 'পেমেন্ট যাচাই হয়েছে - অর্ডার :order',
+    'mail_payment_rejected_subject' => 'পেমেন্ট সমস্যা - অর্ডার :order',
+    'mail_status_updated_subject'   => 'অর্ডার :order - :status',
+
     // Admin Dashboard
     'admin_dashboard'           => 'অ্যাডমিন ড্যাশবোর্ড',
     'total_orders'              => 'মোট অর্ডার',
