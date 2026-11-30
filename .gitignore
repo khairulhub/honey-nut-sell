@@ -1,0 +1,55 @@
+/.env
+/.env.backup
+/.env.production
+/.env.staging
+
+# Dependencies
+/node_modules
+/vendor
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/app/public/*
+!storage/app/public/.gitkeep
+/storage/framework/cache/data/*
+!storage/framework/cache/data/.gitkeep
+/storage/framework/sessions/*
+!storage/framework/sessions/.gitkeep
+/storage/framework/views/*
+!storage/framework/views/.gitkeep
+/storage/logs/*
+!storage/logs/.gitkeep
+
+# Database
+/database/database.sqlite
+/database/database.sqlite-journal
+*.sqlite
+*.sqlite-journal
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Build
+npm-debug.log
+yarn-error.log
+composer.lock
+package-lock.json
+
+# Testing
+.phpunit.result.cache
+tests/_output/*
+
+# Misc
+.env.backup
+bootstrap/cache/services.php
+bootstrap/cache/packages.php
+bootstrap/cache/routes.php
+public/mix-manifest.json
+public/css/app.css
+public/js/app.js
