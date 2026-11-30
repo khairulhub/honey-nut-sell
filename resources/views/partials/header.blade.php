@@ -18,6 +18,7 @@
             <nav class="hidden md:flex items-center gap-1">
                 <a href="{{ route('home') }}" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-honey-600 hover:bg-honey-50 rounded-lg transition">{{ __('messages.nav_home') }}</a>
                 <a href="{{ route('shop.index') }}" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-honey-600 hover:bg-honey-50 rounded-lg transition">{{ __('messages.nav_shop') }}</a>
+                <a href="{{ route('track.index') }}" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-honey-600 hover:bg-honey-50 rounded-lg transition">{{ __('messages.track_order') }}</a>
                 <a href="{{ route('about') }}" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-honey-600 hover:bg-honey-50 rounded-lg transition">{{ __('messages.nav_about') }}</a>
                 <a href="{{ route('contact') }}" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-honey-600 hover:bg-honey-50 rounded-lg transition">{{ __('messages.nav_contact') }}</a>
             </nav>
@@ -44,6 +45,10 @@
                 @auth
                     @if(auth()->user()->isAdmin())
                         <a href="{{ route('admin.dashboard') }}" class="hidden md:inline-flex btn-secondary !py-2 !px-3 text-sm">{{ __('messages.nav_admin_panel') }}</a>
+                    @else
+                        <a href="{{ route('account.orders') }}" class="hidden md:inline-flex btn-ghost !py-2 !px-3 text-sm" title="{{ __('messages.my_orders') }}">
+                            📦 <span class="hidden lg:inline ml-1">{{ __('messages.my_orders') }}</span>
+                        </a>
                     @endif
                     <form method="POST" action="{{ route('logout') }}" class="hidden" id="logout-form">
                         @csrf
