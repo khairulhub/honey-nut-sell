@@ -1,39 +1,79 @@
-# 🪟 Windows Setup Guide (No PHP Installed)
+# 🪟 Windows Setup Guide
 
-This guide will help you run the Honey Nut Sell project on a Windows PC that has **no PHP, Composer, or any other software installed**.
+This guide will help you run the Honey Nut Sell project on any Windows PC.
 
-You have **2 options** — pick whichever you prefer:
+You have **3 options** — pick whichever fits your situation:
+
+| Your situation | Recommended option |
+|---|---|
+| **"I already have PHP/Node/local server installed"** | **Option A** (smart-setup.bat) — won't touch your existing setup |
+| **"My PC has nothing installed"** | **Option B** (Laragon) — all-in-one installer |
+| **"I want to manually install PHP"** | **Option C** (manual PHP + Composer) |
 
 ---
 
-## ✅ Option A — Laragon (RECOMMENDED, easiest)
+## ✅ Option A — smart-setup.bat (RECOMMENDED if you already have PHP/Node)
 
-Laragon is a free, all-in-one package that installs PHP + Composer + MySQL + Nginx in one click. Best for Laravel on Windows.
+This smart script **auto-detects** your existing PHP version and:
+- If your PHP is **8.2+** → uses it (your setup is NOT touched)
+- If your PHP is **too old or missing** → downloads portable PHP 8.3 to `.tools\php\` inside the project folder (your existing PHP is still NOT touched)
+- Same for Composer — uses existing OR downloads portable
+
+### Steps
+
+1. Open **Command Prompt** (or PowerShell)
+2. Run:
+
+```bash
+git clone https://github.com/khairulhub/honey-nut-sell.git
+cd honey-nut-sell
+smart-setup.bat
+```
+
+3. The script will:
+   - ✅ Check your PHP version
+   - ✅ If needed, download portable PHP 8.3 (one-time, ~30MB)
+   - ✅ Check Composer
+   - ✅ If needed, download portable Composer
+   - ✅ Run `composer install`
+   - ✅ Set up `.env` + generate app key
+   - ✅ Create SQLite database
+   - ✅ Run migrations + seed sample data
+   - ✅ Generate SMS webhook token
+   - ✅ Start the dev server
+
+4. Open browser to: **http://localhost:8000**
+
+### Why this is the best option
+
+- ✅ **Your existing PHP/Node/Apache setup is 100% untouched**
+- ✅ Works on any Windows PC (7, 8, 10, 11)
+- ✅ Portable PHP lives inside `.tools\` folder (auto-deleted if you delete the project)
+- ✅ If you re-run the script later, it reuses the downloaded tools (fast)
+- ✅ Smart version checking (skips download if your system PHP is fine)
+
+---
+
+## ✅ Option B — Laragon (RECOMMENDED if your PC has nothing installed)
+
+Laragon is a free, all-in-one package that installs PHP + Composer + MySQL + Nginx in one click.
 
 ### Step 1 — Download & Install Laragon
 
 1. Go to: **https://laragon.org/download/**
-2. Download **Laragon Full** (the bigger one, ~200MB)
-3. Run the installer (`laragon-full.exe`)
+2. Download **Laragon Full** (~200MB)
+3. Run `laragon-full.exe`
 4. Install to default location: `C:\laragon`
-5. **Important**: During install, check the box that says **"Add Laragon to PATH"**
-6. Finish installation
+5. **Important**: During install, check the box **"Add Laragon to PATH"**
 
 ### Step 2 — Start Laragon
 
 1. Open Laragon from Start Menu
-2. Click **"Start All"** button (top right)
-3. You should see Apache/Nginx and MySQL turn green
+2. Click **"Start All"** button
 
-### Step 3 — Open Laragon Terminal
+### Step 3 — Open Laragon Terminal & Setup
 
-1. In Laragon, right-click anywhere in the window
-2. Select **"Open Terminal"** (or press `Ctrl + Alt + T`)
-3. A command prompt opens with PHP and Composer ready to use
-
-### Step 4 — Clone & Setup Project
-
-In the Laragon terminal, run:
+In Laragon, right-click → **Open Terminal** (or `Ctrl+Alt+T`), then:
 
 ```bash
 cd C:\laragon\www
@@ -42,37 +82,23 @@ cd honey-nut-sell
 run-windows.bat
 ```
 
-That's it! The `run-windows.bat` script will:
-- Install PHP dependencies (`composer install`)
-- Create the `.env` file and generate app key
-- Create the SQLite database
-- Run migrations
-- Seed sample data (admin user, products, payment settings)
-- Link storage
-- Start the server at **http://localhost:8000**
+The `run-windows.bat` does the full setup (composer install, migrate, seed, SMS token, server start).
 
-### Step 5 — Open in Browser
+### Step 4 — Open in Browser
 
-Open your browser and go to: **http://localhost:8000**
-
-**Admin login:**
-- Phone: `01000000000`
-- Password: `admin123`
+Go to: **http://localhost:8000**
 
 ---
 
-## ✅ Option B — Manual PHP + Composer Install
-
-If you don't want Laragon, install PHP and Composer separately.
+## ✅ Option C — Manual PHP + Composer Install
 
 ### Step 1 — Install PHP 8.2+
 
 1. Go to: **https://windows.php.net/download/**
-2. Download **PHP 8.3 VS16 x64 Thread Safe** (zip file)
-3. Create folder: `C:\php`
-4. Extract the zip contents into `C:\php`
-5. Rename `C:\php\php.ini-development` to `C:\php\php.ini`
-6. Open `C:\php\php.ini` in Notepad and uncomment these lines (remove `;` at start):
+2. Download **PHP 8.3 VS16 x64 Thread Safe** (zip)
+3. Extract to `C:\php`
+4. Rename `php.ini-development` → `php.ini`
+5. Edit `php.ini`, uncomment (remove `;`):
    ```ini
    extension_dir = "ext"
    extension=mbstring
@@ -83,59 +109,63 @@ If you don't want Laragon, install PHP and Composer separately.
    extension=gd
    extension=zip
    ```
-7. Add PHP to PATH:
-   - Press `Win + R`, type `sysdm.cpl`, hit Enter
-   - Go to **Advanced** tab → **Environment Variables**
-   - Under **System variables**, find **Path**, click Edit
-   - Click New, add `C:\php`
-   - OK, OK, OK
-8. Verify: Open new Command Prompt, run `php -v` — should show PHP 8.3.x
+6. Add `C:\php` to System PATH (Win+R → `sysdm.cpl` → Advanced → Environment Variables → Path → New)
+7. Verify: open new Command Prompt, run `php -v`
 
 ### Step 2 — Install Composer
 
 1. Go to: **https://getcomposer.org/download/**
-2. Download **Composer-Setup.exe**
-3. Run it, click Next through wizard
-4. When asked for PHP path, point to `C:\php\php.exe`
-5. Finish installation
-6. Verify: Open new Command Prompt, run `composer -V`
+2. Run `Composer-Setup.exe`
+3. Point to `C:\php\php.exe` when asked
+4. Verify: `composer -V`
 
-### Step 3 — Install Git (if not installed)
+### Step 3 — Install Git
 
-1. Go to: **https://git-scm.com/download/win**
-2. Download and install with default options
+From: **https://git-scm.com/download/win** (default options)
 
 ### Step 4 — Clone & Run
-
-Open **Command Prompt** (or PowerShell) and run:
 
 ```bash
 cd C:\Users\YourUsername\Documents
 git clone https://github.com/khairulhub/honey-nut-sell.git
 cd honey-nut-sell
-run-windows.bat
+smart-setup.bat
 ```
+
+(Smart-setup works here too — it'll detect your PHP/Composer and use them)
 
 ---
 
-## 🛠️ What `run-windows.bat` does
+## 🛠️ What the setup scripts do
 
-The batch script automates these steps:
-1. ✅ Checks PHP & Composer are installed
-2. ✅ Runs `composer install` (downloads Laravel + DomPDF)
-3. ✅ Creates `.env` from `.env.example`
-4. ✅ Generates APP_KEY
-5. ✅ Creates empty SQLite database file
-6. ✅ Runs `php artisan migrate` (creates tables)
-7. ✅ Runs `php artisan db:seed` (inserts admin, customer, products, payment settings)
-8. ✅ Runs `php artisan storage:link` (for image uploads)
-9. ✅ Starts the dev server at `http://localhost:8000`
+Both `smart-setup.bat` and `run-windows.bat` automate:
+
+1. ✅ Install PHP dependencies (`composer install`)
+2. ✅ Create `.env` from `.env.example`
+3. ✅ Generate APP_KEY
+4. ✅ Create SQLite database file
+5. ✅ Run migrations (create tables)
+6. ✅ Seed sample data (admin, customer, products, payment settings)
+7. ✅ Link storage (for image uploads)
+8. ✅ **Generate SMS webhook token** (for auto-payment-verify)
+9. ✅ Clear cache
+10. ✅ Start the dev server at `http://localhost:8000`
+
+### Difference between the two scripts
+
+| Feature | `smart-setup.bat` | `run-windows.bat` |
+|---|---|---|
+| Auto-download PHP if missing | ✅ Yes | ❌ No |
+| Auto-download Composer if missing | ✅ Yes | ❌ No |
+| Check PHP version (warn if too old) | ✅ Yes | ❌ No |
+| Doesn't touch existing PHP | ✅ Yes | ✅ Yes |
+| Best for | PCs with existing tools | Laragon users |
 
 ---
 
 ## 🎯 After Setup — Quick Commands
 
-Open Command Prompt in project folder (`C:\laragon\www\honey-nut-sell`):
+Open Command Prompt in project folder:
 
 | Action | Command |
 |---|---|
@@ -143,35 +173,46 @@ Open Command Prompt in project folder (`C:\laragon\www\honey-nut-sell`):
 | Stop server | `Ctrl + C` in terminal |
 | Reset database | `php artisan migrate:fresh --seed` |
 | Clear cache | `php artisan optimize:clear` |
+| Generate SMS token | `php artisan sms:generate-token` |
 | Open admin | go to `http://localhost:8000/admin` |
 
 ---
 
 ## ❓ Troubleshooting
 
-### "php is not recognized"
-- PHP is not in PATH. Re-do Option B Step 1, point 7.
-- Or use Laragon terminal (Option A) which has PHP pre-configured.
+### smart-setup.bat says "Failed to download PHP"
+- Check your internet connection
+- Antivirus might be blocking PowerShell downloads — temporarily disable
+- Try Laragon (Option B) as alternative
+
+### "php is not recognized" (after Option C)
+- PHP not in PATH. Re-do Option C Step 1, point 6.
+- Restart terminal after adding to PATH.
 
 ### "composer is not recognized"
 - Composer installer didn't add to PATH.
-- Restart your terminal after install.
+- Restart terminal.
 
 ### Port 8000 already in use
-- Run `php artisan serve --port=8001` to use port 8001 instead.
+- Run `php artisan serve --port=8001`
 
 ### Database error
-- Run `php artisan migrate:fresh --seed` to rebuild everything.
+- Run `php artisan migrate:fresh --seed`
 
-### 500 Server Error after first run
-- Run `php artisan optimize:clear` to clear cache.
-- Check `storage/logs/laravel.log` for details.
+### 500 Server Error
+- Run `php artisan optimize:clear`
+- Check `storage/logs/laravel.log`
 
 ### Can't access /admin (403 Forbidden)
-- Login first at `/login` with admin phone `01000000000` and password `admin123`.
+- Login first at `/login` with phone `01000000000` and password `admin123`.
+
+### Smart-setup says "PHP too old" but you don't want to download
+- The script will automatically download portable PHP 8.3 to `.tools\php\`
+- Your existing PHP is NOT modified
+- You can delete `.tools\` folder anytime to clean up
 
 ---
 
 ## 📞 Need Help?
 
-If anything goes wrong, copy the error message from the terminal and paste it in our chat — I'll help you fix it.
+If anything goes wrong, copy the error message from the terminal and paste it in our chat.
