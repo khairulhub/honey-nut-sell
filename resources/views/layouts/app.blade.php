@@ -52,96 +52,48 @@
         body { font-family: 'Inter', 'Noto Sans Bengali', system-ui, sans-serif; }
         html[lang="bn"] body, .font-bangla { font-family: 'Noto Sans Bengali', 'Inter', sans-serif; }
 
-        /* Component styles */
-        .btn-primary {
-            display: inline-flex; align-items: center; justify-content: center;
-            padding: 0.625rem 1.25rem; background: #F59E0B; color: white;
-            font-weight: 600; border-radius: 0.5rem; transition: all 0.2s;
-            box-shadow: 0 4px 20px -2px rgba(245,158,11,0.15);
-        }
-        .btn-primary:hover { background: #D97706; }
-        .btn-primary:active { transform: scale(0.98); }
-        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-
-        .btn-secondary {
-            display: inline-flex; align-items: center; justify-content: center;
-            padding: 0.625rem 1.25rem; background: white; color: #B45309;
-            font-weight: 600; border-radius: 0.5rem; border: 1px solid #FFCB47;
-            transition: all 0.2s;
-        }
-        .btn-secondary:hover { background: #FAF6EE; }
-
-        .btn-danger {
-            display: inline-flex; align-items: center; justify-content: center;
-            padding: 0.625rem 1.25rem; background: #EF4444; color: white;
-            font-weight: 600; border-radius: 0.5rem; transition: all 0.2s;
-        }
-        .btn-danger:hover { background: #DC2626; }
-
-        .btn-ghost {
-            display: inline-flex; align-items: center; justify-content: center;
-            padding: 0.5rem 1rem; color: #B45309; font-weight: 500;
-            border-radius: 0.5rem; transition: all 0.2s;
-        }
-        .btn-ghost:hover { background: #FFF9EB; }
-
-        .input-field {
-            width: 100%; padding: 0.625rem 1rem; background: white;
-            border: 1px solid #E5E7EB; border-radius: 0.5rem; transition: all 0.2s;
-            outline: none; font-size: 1rem;
-        }
-        .input-field:focus {
-            border-color: #FFB31F;
-            box-shadow: 0 0 0 2px rgba(255, 179, 31, 0.3);
-        }
-
-        .card {
-            background: white; border-radius: 1rem; overflow: hidden;
-            border: 1px solid #F4ECD8; transition: all 0.3s;
-            box-shadow: 0 2px 12px -1px rgba(0,0,0,0.06);
-        }
-        .card-hover:hover {
-            box-shadow: 0 4px 20px -2px rgba(245,158,11,0.15);
-            transform: translateY(-4px);
-        }
-
-        .badge {
-            display: inline-flex; align-items: center;
-            padding: 0.25rem 0.625rem; font-size: 0.75rem; font-weight: 600;
-            border-radius: 9999px;
-        }
-        .badge-honey { background: #FFEFC8; color: #B45309; }
-        .badge-success { background: #D1FAE5; color: #065F46; }
-        .badge-warning { background: #FEF3C7; color: #92400E; }
-        .badge-danger { background: #FEE2E2; color: #991B1B; }
-        .badge-info { background: #DBEAFE; color: #1E40AF; }
-
-        .container-x { max-width: 80rem; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
-        @media (min-width: 640px) { .container-x { padding-left: 1.5rem; padding-right: 1.5rem; } }
-        @media (min-width: 1024px) { .container-x { padding-left: 2rem; padding-right: 2rem; } }
-
-        .gradient-honey { background: linear-gradient(135deg, #FFB31F 0%, #F59E0B 50%, #D97706 100%); }
-        .gradient-cream { background: linear-gradient(135deg, #FDFCFA 0%, #FAF6EE 100%); }
-
-        .line-clamp-2 {
-            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
+        .btn-primary { display:inline-flex; align-items:center; justify-content:center; padding:0.625rem 1.25rem; background:#F59E0B; color:white; font-weight:600; border-radius:0.5rem; transition:all 0.2s; box-shadow:0 4px 20px -2px rgba(245,158,11,0.15); }
+        .btn-primary:hover { background:#D97706; }
+        .btn-primary:active { transform:scale(0.98); }
+        .btn-primary:disabled { opacity:0.5; cursor:not-allowed; }
+        .btn-secondary { display:inline-flex; align-items:center; justify-content:center; padding:0.625rem 1.25rem; background:white; color:#B45309; font-weight:600; border-radius:0.5rem; border:1px solid #FFCB47; transition:all 0.2s; }
+        .btn-secondary:hover { background:#FAF6EE; }
+        .btn-danger { display:inline-flex; align-items:center; justify-content:center; padding:0.625rem 1.25rem; background:#EF4444; color:white; font-weight:600; border-radius:0.5rem; transition:all 0.2s; }
+        .btn-danger:hover { background:#DC2626; }
+        .btn-ghost { display:inline-flex; align-items:center; justify-content:center; padding:0.5rem 1rem; color:#B45309; font-weight:500; border-radius:0.5rem; transition:all 0.2s; }
+        .btn-ghost:hover { background:#FFF9EB; }
+        .input-field { width:100%; padding:0.625rem 1rem; background:white; border:1px solid #E5E7EB; border-radius:0.5rem; transition:all 0.2s; outline:none; font-size:1rem; }
+        .input-field:focus { border-color:#FFB31F; box-shadow:0 0 0 2px rgba(255,179,31,0.3); }
+        .card { background:white; border-radius:1rem; overflow:hidden; border:1px solid #F4ECD8; transition:all 0.3s; box-shadow:0 2px 12px -1px rgba(0,0,0,0.06); }
+        .card-hover:hover { box-shadow:0 4px 20px -2px rgba(245,158,11,0.15); transform:translateY(-4px); }
+        .badge { display:inline-flex; align-items:center; padding:0.25rem 0.625rem; font-size:0.75rem; font-weight:600; border-radius:9999px; }
+        .badge-honey { background:#FFEFC8; color:#B45309; }
+        .badge-success { background:#D1FAE5; color:#065F46; }
+        .badge-warning { background:#FEF3C7; color:#92400E; }
+        .badge-danger { background:#FEE2E2; color:#991B1B; }
+        .badge-info { background:#DBEAFE; color:#1E40AF; }
+        .container-x { max-width:80rem; margin-left:auto; margin-right:auto; padding-left:1rem; padding-right:1rem; }
+        @media (min-width:640px) { .container-x { padding-left:1.5rem; padding-right:1.5rem; } }
+        @media (min-width:1024px) { .container-x { padding-left:2rem; padding-right:2rem; } }
+        .gradient-honey { background:linear-gradient(135deg,#FFB31F 0%,#F59E0B 50%,#D97706 100%); }
+        .gradient-cream { background:linear-gradient(135deg,#FDFCFA 0%,#FAF6EE 100%); }
+        .gradient-dark { background:linear-gradient(135deg,#78350F 0%,#92400E 50%,#B45309 100%); }
+        .line-clamp-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+        .line-clamp-3 { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
     </style>
 </head>
 <body class="bg-cream-50 text-gray-800 min-h-screen flex flex-col">
 
     @include('partials.header')
 
-    <!-- Flash messages -->
     @if(session('success'))
-        <div class="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg mx-4 mt-4 max-w-7xl xl:mx-auto flex items-center justify-between text-sm md:text-base">
-            <span>{{ session('success') }}</span>
+        <div class="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg mx-4 mt-4 max-w-7xl xl:mx-auto text-sm md:text-base">
+            {{ session('success') }}
         </div>
     @endif
     @if(session('error'))
-        <div class="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg mx-4 mt-4 max-w-7xl xl:mx-auto flex items-center justify-between text-sm md:text-base">
-            <span>{{ session('error') }}</span>
+        <div class="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg mx-4 mt-4 max-w-7xl xl:mx-auto text-sm md:text-base">
+            {{ session('error') }}
         </div>
     @endif
 
@@ -150,6 +102,9 @@
     </main>
 
     @include('partials.footer')
+
+    <!-- Floating WhatsApp Button -->
+    @include('partials.whatsapp-button')
 
     @stack('scripts')
 </body>
