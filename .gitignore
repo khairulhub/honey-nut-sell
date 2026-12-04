@@ -27,6 +27,9 @@
 *.sqlite
 *.sqlite-journal
 
+# Portable PHP/Composer downloaded by smart-setup.bat
+/.tools
+
 # IDE
 .idea
 .vscode
