@@ -31,19 +31,28 @@
         body { font-family: 'Inter', 'Noto Sans Bengali', system-ui, sans-serif; }
         html[lang="bn"] body { font-family: 'Noto Sans Bengali', 'Inter', sans-serif; }
 
-        .btn-primary { display:inline-flex; align-items:center; justify-content:center; padding:0.625rem 1.25rem; background:#F59E0B; color:white; font-weight:600; border-radius:0.5rem; transition:all 0.2s; box-shadow:0 4px 20px -2px rgba(245,158,11,0.15); }
+        .btn-primary { display:inline-flex; align-items:center; justify-content:center; padding:0.5rem 1rem; background:#F59E0B; color:white; font-weight:600; border-radius:0.375rem; transition:all 0.2s; font-size:0.875rem; }
         .btn-primary:hover { background:#D97706; }
-        .btn-secondary { display:inline-flex; align-items:center; justify-content:center; padding:0.625rem 1.25rem; background:white; color:#B45309; font-weight:600; border-radius:0.5rem; border:1px solid #FFCB47; transition:all 0.2s; }
+        .btn-secondary { display:inline-flex; align-items:center; justify-content:center; padding:0.5rem 1rem; background:white; color:#B45309; font-weight:600; border-radius:0.375rem; border:1px solid #FFCB47; transition:all 0.2s; font-size:0.875rem; }
         .btn-secondary:hover { background:#FAF6EE; }
-        .btn-danger { display:inline-flex; align-items:center; justify-content:center; padding:0.625rem 1.25rem; background:#EF4444; color:white; font-weight:600; border-radius:0.5rem; transition:all 0.2s; }
+        .btn-danger { display:inline-flex; align-items:center; justify-content:center; padding:0.5rem 1rem; background:#EF4444; color:white; font-weight:600; border-radius:0.375rem; transition:all 0.2s; font-size:0.875rem; }
         .btn-danger:hover { background:#DC2626; }
-        .btn-ghost { display:inline-flex; align-items:center; justify-content:center; padding:0.5rem 1rem; color:#B45309; font-weight:500; border-radius:0.5rem; transition:all 0.2s; }
+        .btn-ghost { display:inline-flex; align-items:center; justify-content:center; padding:0.4rem 0.6rem; color:#B45309; font-weight:500; border-radius:0.375rem; transition:all 0.2s; font-size:0.75rem; }
         .btn-ghost:hover { background:#FFF9EB; }
 
-        .input-field { width:100%; padding:0.625rem 1rem; background:white; border:1px solid #E5E7EB; border-radius:0.5rem; transition:all 0.2s; outline:none; font-size:1rem; }
+        /* Mini icon buttons */
+        .btn-icon { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:0.375rem; transition:all 0.2s; cursor:pointer; }
+        .btn-icon-edit { background:#FEF3C7; color:#92400E; }
+        .btn-icon-edit:hover { background:#FDE68A; }
+        .btn-icon-delete { background:#FEE2E2; color:#991B1B; }
+        .btn-icon-delete:hover { background:#FECACA; }
+        .btn-icon-view { background:#DBEAFE; color:#1E40AF; }
+        .btn-icon-view:hover { background:#BFDBFE; }
+
+        .input-field { width:100%; padding:0.5rem 0.75rem; background:white; border:1px solid #E5E7EB; border-radius:0.375rem; transition:all 0.2s; outline:none; font-size:0.875rem; }
         .input-field:focus { border-color:#FFB31F; box-shadow:0 0 0 2px rgba(255,179,31,0.3); }
 
-        .badge { display:inline-flex; align-items:center; padding:0.25rem 0.625rem; font-size:0.75rem; font-weight:600; border-radius:9999px; }
+        .badge { display:inline-flex; align-items:center; padding:0.2rem 0.5rem; font-size:0.7rem; font-weight:600; border-radius:9999px; }
         .badge-honey { background:#FFEFC8; color:#B45309; }
         .badge-success { background:#D1FAE5; color:#065F46; }
         .badge-warning { background:#FEF3C7; color:#92400E; }
@@ -51,6 +60,13 @@
         .badge-info { background:#DBEAFE; color:#1E40AF; }
 
         .gradient-honey { background: linear-gradient(135deg, #FFB31F 0%, #F59E0B 50%, #D97706 100%); }
+
+        /* Table styles */
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table thead { background: #F9FAFB; }
+        .data-table th { padding: 0.625rem 0.75rem; text-align: left; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6B7280; }
+        .data-table td { padding: 0.625rem 0.75rem; font-size: 0.8rem; border-bottom: 1px solid #F3F4F6; }
+        .data-table tbody tr:hover { background: #FFF9EB; }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 min-h-screen">
@@ -58,75 +74,80 @@
 <div class="flex min-h-screen">
     <!-- Sidebar -->
     <aside class="w-64 bg-white border-r border-gray-200 flex-shrink-0 hidden md:flex flex-col">
-        <div class="p-6 border-b border-gray-100">
+        <div class="p-5 border-b border-gray-100">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2">
-                <div class="w-9 h-9 rounded-xl gradient-honey flex items-center justify-center text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 9l1.5 1.3L12 4l8.5 6.3L22 9 12 2zm0 4.5L5 12l1.5 1.3L12 8.5l5.5 4.8L19 12l-7-5.5zM12 11l-7 5 1.5 1.3L12 13l5.5 4.3L19 16l-7-5z"/></svg>
-                </div>
+                <div class="w-9 h-9 rounded-xl gradient-honey flex items-center justify-center text-white text-lg">🍯</div>
                 <div>
                     <div class="font-bold text-honey-700 text-sm">{{ __('messages.site_name') }}</div>
-                    <div class="text-[10px] text-gray-400 uppercase tracking-wider">Admin</div>
+                    <div class="text-[10px] text-gray-400 uppercase tracking-wider">Admin Panel</div>
                 </div>
             </a>
         </div>
 
-        <nav class="flex-1 p-4 space-y-1 text-sm">
-            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-honey-100 text-honey-700 font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                {{ __('messages.admin_dashboard') }}
+        <nav class="flex-1 p-3 space-y-0.5 text-sm overflow-y-auto">
+            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-honey-100 text-honey-700 font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
+                📊 <span>Dashboard</span>
             </a>
-            <a href="{{ route('admin.orders.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.orders.*') ? 'bg-honey-100 text-honey-700 font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                {{ __('messages.orders') }}
+            <a href="{{ route('admin.orders.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('admin.orders.*') ? 'bg-honey-100 text-honey-700 font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
+                📦 <span>Orders</span>
                 @php $pending = \App\Models\Order::pendingPayment()->count(); @endphp
                 @if($pending > 0)
                     <span class="ml-auto badge badge-danger">{{ $pending }}</span>
                 @endif
             </a>
-            <a href="{{ route('admin.products.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.products.*') ? 'bg-honey-100 text-honey-700 font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                {{ __('messages.products') }}
+            <a href="{{ route('admin.products.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('admin.products.*') ? 'bg-honey-100 text-honey-700 font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
+                🛍️ <span>Products</span>
             </a>
-            <a href="{{ route('admin.categories.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.categories.*') ? 'bg-honey-100 text-honey-700 font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
-                {{ __('messages.categories') }}
+            <a href="{{ route('admin.categories.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('admin.categories.*') ? 'bg-honey-100 text-honey-700 font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
+                📁 <span>Categories</span>
             </a>
-            <a href="{{ route('admin.payment-settings.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.payment-settings.*') ? 'bg-honey-100 text-honey-700 font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
-                {{ __('messages.payment_settings') }}
+            <a href="{{ route('admin.payment-settings.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('admin.payment-settings.*') ? 'bg-honey-100 text-honey-700 font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
+                💳 <span>Payment Settings</span>
+            </a>
+            <a href="{{ route('admin.site-settings.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('admin.site-settings.*') ? 'bg-honey-100 text-honey-700 font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
+                ⚙️ <span>Site Settings</span>
+            </a>
+            <a href="{{ route('admin.profile.edit') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('admin.profile.*') ? 'bg-honey-100 text-honey-700 font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
+                👤 <span>My Profile</span>
             </a>
         </nav>
 
-        <div class="p-4 border-t border-gray-100">
-            <a href="{{ route('home') }}" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-lg">→ {{ __('messages.nav_home') }}</a>
+        <div class="p-3 border-t border-gray-100 space-y-0.5">
+            <a href="{{ route('home') }}" target="_blank" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 text-sm">
+                🌐 <span>View Site</span>
+            </a>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg">→ {{ __('messages.nav_logout') }}</button>
+                <button type="submit" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-red-600 hover:bg-red-50 text-sm">
+                    🚪 <span>Logout</span>
+                </button>
             </form>
         </div>
     </aside>
 
     <!-- Main -->
     <div class="flex-1 flex flex-col min-w-0">
-        <header class="bg-white border-b border-gray-200 px-4 md:px-6 py-4 flex items-center justify-between">
-            <h1 class="text-lg md:text-xl font-semibold">@yield('page_title')</h1>
-            <div class="flex items-center gap-3 md:gap-4">
-                <div class="text-right hidden sm:block">
-                    <div class="text-sm font-medium">{{ auth()->user()->name }}</div>
-                    <div class="text-xs text-gray-500">{{ auth()->user()->phone }}</div>
-                </div>
-                <div class="w-9 h-9 rounded-full gradient-honey text-white flex items-center justify-center font-semibold">
-                    {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
-                </div>
+        <header class="bg-white border-b border-gray-200 px-4 md:px-6 py-3 flex items-center justify-between sticky top-0 z-30">
+            <h1 class="text-base md:text-lg font-semibold">@yield('page_title')</h1>
+            <div class="flex items-center gap-3">
+                <a href="{{ route('admin.profile.edit') }}" class="flex items-center gap-2">
+                    <div class="text-right hidden sm:block">
+                        <div class="text-xs font-medium">{{ auth()->user()->name }}</div>
+                        <div class="text-[10px] text-gray-500">{{ auth()->user()->phone }}</div>
+                    </div>
+                    <div class="w-8 h-8 rounded-full gradient-honey text-white flex items-center justify-center font-semibold text-sm">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    </div>
+                </a>
             </div>
         </header>
 
         <div class="p-4 md:p-6 flex-1">
             @if(session('success'))
-                <div class="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg mb-4 text-sm">{{ session('success') }}</div>
+                <div class="bg-green-50 border border-green-200 text-green-800 px-4 py-2.5 rounded-lg mb-3 text-sm">✓ {{ session('success') }}</div>
             @endif
             @if(session('error'))
-                <div class="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg mb-4 text-sm">{{ session('error') }}</div>
+                <div class="bg-red-50 border border-red-200 text-red-800 px-4 py-2.5 rounded-lg mb-3 text-sm">✗ {{ session('error') }}</div>
             @endif
 
             @yield('content')

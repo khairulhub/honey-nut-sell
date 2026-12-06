@@ -15,7 +15,8 @@ class Product extends Model
         'price', 'discount_price',
         'unit_en', 'unit_bn', 'weight_grams',
         'stock', 'image', 'gallery',
-        'is_featured', 'is_active', 'sort_order',
+        'is_featured', 'is_favorite', 'is_new', 'is_upcoming',
+        'is_active', 'sort_order',
     ];
 
     protected $casts = [
@@ -23,6 +24,9 @@ class Product extends Model
         'discount_price'=> 'decimal:2',
         'gallery'       => 'array',
         'is_featured'   => 'boolean',
+        'is_favorite'   => 'boolean',
+        'is_new'        => 'boolean',
+        'is_upcoming'   => 'boolean',
         'is_active'     => 'boolean',
     ];
 
@@ -100,5 +104,20 @@ class Product extends Model
     public function scopeFeatured($query)
     {
         return $query->where('is_featured', true);
+    }
+
+    public function scopeFavorite($query)
+    {
+        return $query->where('is_favorite', true);
+    }
+
+    public function scopeNewArrivals($query)
+    {
+        return $query->where('is_new', true);
+    }
+
+    public function scopeUpcoming($query)
+    {
+        return $query->where('is_upcoming', true);
     }
 }
