@@ -53,6 +53,9 @@ class ProductController extends Controller
             'stock'                  => 'required|integer|min:0',
             'image'                  => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'is_featured'            => 'nullable|boolean',
+            'is_favorite'            => 'nullable|boolean',
+            'is_new'                 => 'nullable|boolean',
+            'is_upcoming'            => 'nullable|boolean',
             'is_active'              => 'nullable|boolean',
             'sort_order'             => 'nullable|integer|min:0',
         ]);
@@ -60,6 +63,9 @@ class ProductController extends Controller
         $data = $validated;
         $data['slug'] = Str::slug($validated['name_en']).'-'.Str::random(6);
         $data['is_featured'] = $request->boolean('is_featured', false);
+        $data['is_favorite'] = $request->boolean('is_favorite', false);
+        $data['is_new']      = $request->boolean('is_new', false);
+        $data['is_upcoming'] = $request->boolean('is_upcoming', false);
         $data['is_active']   = $request->boolean('is_active', true);
         $data['weight_grams']= $validated['weight_grams'] ?? 500;
         $data['sort_order']  = $validated['sort_order'] ?? 0;
@@ -98,18 +104,26 @@ class ProductController extends Controller
             'stock'                  => 'required|integer|min:0',
             'image'                  => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'is_featured'            => 'nullable|boolean',
+            'is_favorite'            => 'nullable|boolean',
+            'is_new'                 => 'nullable|boolean',
+            'is_upcoming'            => 'nullable|boolean',
             'is_active'              => 'nullable|boolean',
             'sort_order'             => 'nullable|integer|min:0',
         ]);
 
         $data = $validated;
         $data['is_featured'] = $request->boolean('is_featured', false);
+        $data['is_favorite'] = $request->boolean('is_favorite', false);
+        $data['is_new']      = $request->boolean('is_new', false);
+        $data['is_upcoming'] = $request->boolean('is_upcoming', false);
         $data['is_active']   = $request->boolean('is_active', false);
         $data['weight_grams']= $validated['weight_grams'] ?? 500;
         $data['sort_order']  = $validated['sort_order'] ?? 0;
 
         if ($request->hasFile('image')) {
-            if ($product->image) Storage::disk('public')->delete($product->image);
+            if ($product->image && !str_starts_with($product->image, 'http')) {
+                Storage::disk('public')->delete($product->image);
+            }
             $data['image'] = $request->file('image')->store('products', 'public');
         }
 
@@ -121,7 +135,9 @@ class ProductController extends Controller
 
     public function destroy(Product $product)
     {
-        if ($product->image) Storage::disk('public')->delete($product->image);
+        if ($product->image && !str_starts_with($product->image, 'http')) {
+            Storage::disk('public')->delete($product->image);
+        }
         $product->delete();
 
         return redirect()->route('admin.products.index')
