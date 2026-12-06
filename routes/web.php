@@ -6,6 +6,8 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PaymentSettingController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\SiteSettingController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
@@ -94,6 +96,14 @@ Route::prefix('admin')
     ->group(function () {
 
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+        // Profile
+        Route::get('/profile',     [ProfileController::class, 'edit'])->name('profile.edit');
+        Route::post('/profile',    [ProfileController::class, 'update'])->name('profile.update');
+
+        // Site Settings (dynamic homepage content)
+        Route::get('/site-settings',   [SiteSettingController::class, 'index'])->name('site-settings.index');
+        Route::post('/site-settings',  [SiteSettingController::class, 'update'])->name('site-settings.update');
 
         // Categories
         Route::resource('categories', CategoryController::class);
